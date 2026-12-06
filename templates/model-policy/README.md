@@ -13,7 +13,7 @@ is retired; what it taught is in the note above.
 
 | File | Goes to | What it does |
 |---|---|---|
-| [`model-policy.md`](model-policy.md) | `.claude/rules/` | The rule: name a model on every helper call, chosen per job. Set the date on its second line |
+| [`model-policy.md`](model-policy.md) | `.claude/rules/` | The rule: name a model on every helper call, chosen per job. Set the date in its first paragraph |
 | [`agents/scout.md`](agents/scout.md) | `.claude/agents/` | Usually Haiku. Reads and searches: no editing, no shell |
 | [`agents/light-editor.md`](agents/light-editor.md) | `.claude/agents/` | Usually Sonnet. Edits files: no shell |
 | [`agents/reviewer.md`](agents/reviewer.md) | `.claude/agents/` | Any model, named per call. Reviews read-only: no editing, no shell, no web, so the multi-model review can run on several models at once |
@@ -27,8 +27,8 @@ The helpers' tool lists are least privilege, not triage: they hold whichever mod
 2. If the repo took the earlier version of this kit, remove the `check-helper-model` entry from `hooks.PreToolUse` in
    `.claude/settings.json`, and delete `.claude/hooks/check-helper-model.py`, `.claude/hooks/guard-light-editor.py` and
    `.claude/protected-paths.txt`.
-3. Add one line to `agent-constraints/triage-conventions.md`, before its last step: name the model for any helper you
-   start, chosen for that job (`.claude/rules/model-policy.md`).
+3. Check the repo's `agent-constraints/triage-conventions.md` has the step *Name the model for any helper*; a copy
+   older than this kit may lack it.
 
 ## What it cannot do
 

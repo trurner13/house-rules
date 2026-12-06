@@ -6,7 +6,8 @@ models and agents for each job*.
 There is no table and nothing forces a tier: there is too much nuance for fixed rules, so the lead decides.
 
 1. **Choose a model for every helper you start, and name it on the call.** Weigh what the job needs (judgment, breadth,
-   how costly a mistake would be) against what it costs. Haiku, Sonnet, Opus and Fable are all open for any job.
+   how costly a mistake would be) against what it costs. Haiku, Sonnet and Opus are all open for any job;
+   Fable rarely (see 5).
 2. **Never leave it unnamed.** An unnamed helper silently runs on your own model, so with an Opus lead almost all helper
    work ends up on Opus without anyone deciding it.
 3. **Work that depends on itself stays in one agent.** Choosing a model is no reason to split it; independent work still runs

@@ -77,7 +77,7 @@ for (const t of tagged) {
   if (!titles.includes(t)) violations.push(`${PLAIN} has an entry for a rule not in RULES.md or rules/scoped/: "${t}" — rename or remove it`);
 }
 
-// The kit's skills (none yet in this public copy) ship to every synced repo, and each skill's description loads in every
+// The kit's skills (if it has any) ship to every synced repo, and each skill's description loads in every
 // turn there. Claude Code caps a description at 1024 characters, and the skill guide keeps
 // SKILL.md under 500 lines. Descriptions have gone over before, so it is a gate.
 const SKILLS = "templates/skills";

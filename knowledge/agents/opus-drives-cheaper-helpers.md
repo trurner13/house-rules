@@ -5,8 +5,8 @@
 > before it (a tier table, a routing hook and a guard on cheap edits) is retired; what it taught is under *What the
 > enforced version showed* below.
 
-> **Opus leads, Sonnet builds.** A trial made Sonnet the lead to save tokens; it was ended after a day because Sonnet's
-> mistakes cost rework. Opus is the session model (on the standard context window, not the 1M one, which let sessions
+> **Opus leads, Sonnet builds.** Making a cheaper model the lead to save tokens is a false saving: its mistakes cost
+> rework. Opus is the session model (on the standard context window, not the 1M one, which let sessions
 > bloat), and an unnamed helper can be pointed at Sonnet with `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` as the one default.
 > Still name the model on every call. The built-in `opusplan` setting (Opus in plan mode only, Sonnet otherwise) was
 > considered and rejected: every reply outside plan mode would still come from Sonnet. The order behind every choice is
@@ -14,7 +14,7 @@
 
 **Principle:** the lead session chooses the model for every helper it starts, one job at a
 time, weighing what the job needs (judgment, breadth, how costly a mistake is) against what
-it costs. Haiku, Sonnet, Opus and Fable are all open for any job. What comes back is a draft
+it costs. Haiku, Sonnet and Opus are all open for any job, Fable rarely and when a person asks. What comes back is a draft
 until the lead has checked it.
 
 **Why:** most of the tokens in a long session go on legwork: sweeping files, reading logs,
@@ -25,11 +25,10 @@ details no table captures, so the choice is left to the model doing the triage.
 ## The one failure to design against: not choosing
 
 A helper started with no model named runs on the lead's model. With the lead on Opus, that
-is Opus for everything, without anyone deciding it. A month of one team's session logs
-showed exactly that: the large majority of helper turns ran on Opus, many helpers were
-started with no model named, and helper files that named no model always inherited Opus.
-No cheap helper's work was ever logged as needing a redo, so there was no evidence the
-cheaper models were failing; they were simply not being chosen.
+is Opus for everything, without anyone deciding it. Session logs show the pattern
+plainly when anyone looks: most helper turns on Opus, many helpers started with no model
+named, and helper files that name no model inheriting Opus. The cheaper models were not
+failing; they were simply not being chosen.
 
 So the habit is: **name the model on every helper call, and mean it.** A persona or helper
 file may carry a `model:` line as its usual choice; the lead overrides it per call when the
@@ -76,4 +75,4 @@ the October research pass, rules 35 and 36 in
 `RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
 it had until then, with its evidence and reasoning.
 
-- **Triage the models and agents for each job.** Opus leads the session and picks, by judgment, the model for every helper it starts, per job, weighing need against cost (Haiku, Sonnet, Opus, Fable); building, searching and review usually go to Sonnet or Haiku. No tiers or hooks force it; the one default: an unnamed helper runs on Sonnet. Name it anyway: unchosen, most helper work ran on Opus. Check a helper's result before using it. Dependent steps stay with one agent: splitting them costs up to 10x for worse results (2026 evidence). Fan out for independent pieces and for review. Every agent, CI agents included, runs observably with tightly-scoped permissions. → [model-triage](opus-drives-cheaper-helpers.md), [research 2026-10](../research-rules-still-current-2026-10.md)
+- **Triage the models and agents for each job.** Opus leads the session and picks, by judgment, the model for every helper it starts, per job, weighing need against cost (Haiku, Sonnet, Opus, Fable); building, searching and review usually go to Sonnet or Haiku. No tiers or hooks force it; where the machine sets a default, an unnamed helper runs on Sonnet. Name it anyway: unchosen, most helper work ran on Opus. Check a helper's result before using it. Dependent steps stay with one agent: splitting them costs up to 10x for worse results (2026 evidence). Fan out for independent pieces and for review. Every agent, CI agents included, runs observably with tightly-scoped permissions. → [model-triage](opus-drives-cheaper-helpers.md), [research 2026-10](../research-rules-still-current-2026-10.md)

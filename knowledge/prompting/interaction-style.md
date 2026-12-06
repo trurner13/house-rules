@@ -107,7 +107,7 @@ briefing short enough to read in one sitting; if there are more than a handful o
 decisions, say which ones actually need thought and which are defaults to wave through.
 Never present a decision as a section number to go and read.
 
-**Source:** our standing preferences — §1–2 (2026-06-02), §3–4 (2026-09-01), §5 (2026-09-17), §6 (2026-12).
+**Source:** our standing preferences — §1–2 (2026-06-02), §3–4 (2026-09-01), §5 (2026-09-17), §6 later.
 Active now, not pending the team workshop.
 
 ## 6. When goals clash: safety, correctness, tokens, speed
@@ -117,9 +117,8 @@ work does what the spec says, checked, not assumed. **Tokens** third: the cheape
 a correct, safe result wins over the faster one. **Speed** last.
 
 **Why:** Without an agreed order, each session weighs these differently and the person can't
-predict what it will give up. The order was set after a trial with Sonnet as the lead
-session: Sonnet saved tokens but its mistakes cost rework, so correctness goes above tokens.
-Tokens go above speed because spend was the problem that started the trial.
+predict what it will give up. Correctness goes above tokens because a cheaper model's mistakes cost rework that eats
+the saving. Tokens go above speed because spend, not waiting, is what runs out first.
 
 **How to apply:** Choose the cheaper route (a Sonnet or Haiku helper, reading only the part
 of a file needed, one round trip instead of three) unless it puts safety or correctness at

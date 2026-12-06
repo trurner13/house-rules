@@ -25,9 +25,7 @@ A mod (a change to Claude's own interface or behaviour) is not sandboxed. It run
 - Try it for one session first with `claude --plugin-dir <dir>`.
 - Pin the version; re-review on every update.
 
-**Mods you write yourself:** no network calls; read only the repo; never approve or block tool calls (gates stay in permissions and hooks); reviewed like code; one theme mod per session.
-
-**Known gaps in popular mods:** Blast Radius shows what a delete would remove but is "a safety net, not a permission system" and reportedly misses `bash -c`, `find -delete` and `xargs rm`. Replay Theater records only Claude's own edit tools, so edits made through a shell command never appear. Reflect-style mods write straight into `CLAUDE.md`, so treat their output as an unreviewed edit.
+**Mods you write yourself:** no network calls; read only the repo; never approve or block tool calls (hard allow/deny stays in permissions); reviewed like code.
 
 ## Privilege notes for newer product features
 

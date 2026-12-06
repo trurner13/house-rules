@@ -58,7 +58,7 @@
 - **Token efficiency — lean context, lean habits.** Always-on context stays tiny; read only what you need, once; long output goes to a subagent. [→](../knowledge/prompting/context-engineering-and-memory.md)
 - **Durable knowledge lives in the repo, never in private memory.** Auto-memory off (`autoMemoryEnabled: false`); propose a repo edit instead. [→](../knowledge/prompting/context-engineering-and-memory.md)
 - **One issue, one file, in the repo.** Every issue, even one you won't pursue, goes in `issues/<YYYY-MM-DD-xxxx>.md` (state, why, next) before the session moves on. [→](../templates/agent-constraints/issue-tracker.md)
-- **Retain all agent sessions end-to-end.** A `SessionEnd` hook archives transcripts outside the repo, owner-readable only. [→](../knowledge/prompting/context-engineering-and-memory.md)
+- **Retain all agent sessions end-to-end.** A `SessionEnd` hook (opt-in here) archives transcripts outside the repo, for the owner only. [→](../knowledge/prompting/context-engineering-and-memory.md)
 - **Product/design context is first-class.** Distil design and "why not" context from external tools to skill size. [→](../knowledge/prompting/sloan-product-design-context.md)
 
 ## Security

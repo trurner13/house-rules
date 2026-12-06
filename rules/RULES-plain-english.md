@@ -247,10 +247,10 @@ renamed or removed there without being updated here.
   charge is Opus. It chooses a model for every helper it starts, job by job, weighing
   what the job needs against what it costs: Haiku, Sonnet, Opus or Fable. Building,
   searching and reviewing usually go to Sonnet or Haiku. There is no table or automatic
-  check forcing the choice, because there is too much nuance for fixed rules; the one
-  default is that a helper started without a model gets Sonnet. It still names one every
-  time: before that default, unchosen helpers quietly ran on Opus, and most helper work
-  ended up there without anyone deciding it. A helper's work is checked before it is used. Work that is one chain of steps stays with one agent,
+  check forcing the choice, because there is too much nuance for fixed rules. A helper
+  started without a model runs on the lead's own model (unless the machine sets a default,
+  such as Sonnet), so it names one every time: otherwise most helper work quietly ends up
+  on Opus without anyone deciding it. A helper's work is checked before it is used. Work that is one chain of steps stays with one agent,
   because splitting it costs up to ten times more and does worse; independent pieces
   and reviews are spread across several. Every agent runs visibly with only the access
   it needs. *Why:* the strongest model is wasted on legwork and a weak one is dangerous
