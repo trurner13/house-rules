@@ -245,7 +245,8 @@ renamed or removed there without being updated here.
   (In RULES.md: "Review the merged result with the whole repo in view, withholding the author's framing")
 - **Pick the right AI model, and the right number of agents, for each job.** The AI in
   charge is Opus. It chooses a model for every helper it starts, job by job, weighing
-  what the job needs against what it costs: Haiku, Sonnet, Opus or Fable. Building,
+  what the job needs against what it costs: Haiku, Sonnet or Opus (Fable only when a
+  person asks). Building,
   searching and reviewing usually go to Sonnet or Haiku. There is no table or automatic
   check forcing the choice, because there is too much nuance for fixed rules. A helper
   started without a model runs on the lead's own model (unless the machine sets a default,
