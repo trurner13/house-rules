@@ -36,5 +36,7 @@ because only `rules/RULES.md` is vendored). A rule earns its place like this:
 ## Why two layers?
 
 `rules/RULES.md` is loaded into context in **every** AI session everywhere, so it
-must stay short. The `knowledge/` files hold the full detail and are only read
+must stay short: one line and a link per rule, under a byte cap that `scripts/check-rules-lean.mjs`
+enforces. A rule that matters only for certain files goes in `rules/scoped/<area>.md` with `paths:`
+frontmatter, so it loads only when such files are touched. The `knowledge/` files hold the full detail and are only read
 when the topic is actually relevant — so they can be as long as you want.

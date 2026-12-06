@@ -158,3 +158,12 @@ leaning hard on the details: GuardFall (Adversa AI, Omer Ben Simon, 30 Jun 2026,
 [The Hacker News](https://thehackernews.com/2026/06/guardfall-exposes-open-source-ai-coding.html)),
 the [Claude Code GitHub Action chain](https://flatt.tech/research/posts/poisoning-claude-code-one-github-issue-to-break-the-supply-chain/),
 and the skills-marketplace figures.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Gates as code, not prompts.** Blocking conditions are executable checks, not instructions the agent is *asked* to honour: a plan isn't approved while critical findings are open; nothing merges on a red gate. Keep LLM/semantic judgment **off** the binary pass/fail: deterministic checks block; LLM-judge checks advise only. A command gate evaluates the command **as the shell will run it** (parse and expand first), never the raw text: quoting tricks defeat text deny-lists. Nor is a hook the hard gate: on timeout it passes unless told to block (`onFailure: block`, 2.1.295+); hard allow/deny lives in the permission system. → [external-evidence](../external-evidence.md), [guardrail-failures](agent-guardrail-failures-2026.md), [bockeler](https://www.youtube.com/watch?v=tFffUnSq7VA)
+- **Never point a code-executing agent at untrusted content.** A dependency, a third-party repo, an inbound PR, a web page, a file someone sent: each is *hostile data with a shell attached* — the injection sits in the README, the page or an archive and the agent runs it *as part of* the task (2026's live chain began with "summarise this website" and ended in code execution through a planted Python file in the working directory). Drop the execution (read-only tools, no Bash or network) or drop the untrusted input. A permission classifier and your own approval click are both documented to fail here. → [guardrail-failures](agent-guardrail-failures-2026.md)
+- **Keep secrets/tokens out of model context.** Handle auth out-of-band and expose only the authenticated capability — credentials never enter the context or logs. → [talk](https://www.youtube.com/watch?v=Uo-Y7AtPlas)

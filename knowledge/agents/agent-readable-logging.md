@@ -24,3 +24,10 @@ a runbook.)
 
 **Source:** our standing standard (2026-06-02), informed by Dana Lawson
 (Netlify) and Ryan Lopopolo (OpenAI) at AI Native DevCon London 2026.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Logs (and lint/test failures) are for the agent, not the human.** Emit structured, machine-readable logs and error codes an agent can parse and act on; failures name the failure and link a runbook so the agent self-corrects. Not human prose. → [agent-readable-logging](agent-readable-logging.md)

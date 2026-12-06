@@ -9,6 +9,8 @@
     - an unchanged vendored file (an older template version) is refreshed;
     - an adapted file is left alone and warned about (plain run and -Init);
     - the rules file 00-guardrails.md is always written, even over hand edits;
+    - each rules/scoped/<area>.md is written as guardrails-<area>.md the same way, its
+      paths: frontmatter kept first, links made absolute; one dropped upstream is reported;
     - -DryRun changes nothing and says what it would do;
     - with no template history to prove a file stale, nothing is overwritten;
     - a guardrails checkout behind origin/main is refused (also as a dry run) and
@@ -58,6 +60,7 @@ try {
   # --- a fake guardrails repo whose templates have two versions in history ---------
   $guard = Join-Path $tmp 'guard'
   Put (Join-Path $guard 'rules/RULES.md') "# Rules v1`n- a rule [x](../knowledge/x.md)`n"
+  Put (Join-Path $guard 'rules/scoped/infra.md') "---`npaths:`n  - `"**/*.tf`"`n---`n`n# Infra v1`n- a rule [y](../../knowledge/y.md) [r](../RULES.md)`n"
   Put (Join-Path $guard 'templates/agent-constraints/README.md') "constraints`n"
   Put (Join-Path $guard 'templates/hooks/pre-commit') "#!/bin/sh`necho pre-commit v1`n"
   Put (Join-Path $guard 'templates/hooks/check-issues.py') "CAP = 60  # v1`n"
@@ -84,6 +87,8 @@ try {
   Put (Join-Path $t '.claude/hooks/session-start.py') "'session v1'`n'our extra gate'`n" # adapted
   Put (Join-Path $t '.githooks/commit-msg') ([char]0xFEFF + "#!/bin/sh`necho msg v1`n")  # v1 with a BOM: unchanged
   Put (Join-Path $t '.claude/rules/00-guardrails.md') "hand edited - must be replaced`n"
+  Put (Join-Path $t '.claude/rules/guardrails-infra.md') "hand edited scoped - must be replaced`n"
+  Put (Join-Path $t '.claude/rules/guardrails-gone.md') "dropped upstream`n"
   Put (Join-Path $t 'agent-constraints/README.md') "our own constraints`n"
   TGit $t init -q
   TGit $t add -A
@@ -98,6 +103,7 @@ try {
   Check $same "dry run changes no file"
   Check ($r.out -match 'would refresh \.githooks/pre-commit') "dry run names the stale file it would refresh"
   Check ($r.out -match 'would write rules') "dry run says it would write the rules"
+  Check ($r.out -match 'would write scoped rules -> .*guardrails-infra\.md') "dry run says it would write the scoped rules"
   Check ($r.out -match 'scripts/check-issues\.py is ADAPTED') "dry run warns about the adapted file"
 
   # 2. Plain run.
@@ -112,11 +118,28 @@ try {
   Check ($rules -match '# Rules v1' -and $rules -match 'VENDORED') "rules file is written over a hand edit"
   Check ($rules -match '\]\(https://github\.com/trurner13/house-rules/blob/main/knowledge/x\.md\)') "rules links are made absolute"
   Check ((Text (Join-Path $t 'agent-constraints/README.md')) -ceq "our own constraints`n") "existing constraint file is left alone"
+  $scoped = Text (Join-Path $t '.claude/rules/guardrails-infra.md')
+  Check ($scoped.StartsWith("---") -and $scoped -match '^---\r?\npaths:\r?\n  - "\*\*/\*\.tf"\r?\n---\r?\n') "scoped rules keep their paths: frontmatter at the very top"
+  Check ($scoped -match '# Infra v1' -and $scoped -match 'VENDORED' -and $scoped -notmatch 'hand edited') "scoped rules file is written over a hand edit, with the banner"
+  Check ($scoped -match '\]\(https://github\.com/trurner13/house-rules/blob/main/knowledge/y\.md\)' -and $scoped -match '\]\(https://github\.com/trurner13/house-rules/blob/main/rules/RULES\.md\)') "scoped rules links are made absolute from both levels"
+  Check ((Test-Path (Join-Path $t '.claude/rules/guardrails-gone.md')) -and $r.out -match 'guardrails-gone\.md is not in the kit') "a scoped file dropped upstream is left in place and reported"
 
   # 3. Rules change upstream: the next plain run writes them again.
   Put (Join-Path $guard 'rules/RULES.md') "# Rules v2`n"
+  Put (Join-Path $guard 'rules/scoped/infra.md') "---`npaths:`n  - `"**/*.tf`"`n---`n`n# Infra v2`n"
   $r = Run-Sync $guard $t @()
   Check ($r.code -eq 0 -and (Text (Join-Path $t '.claude/rules/00-guardrails.md')) -match '# Rules v2') "rules file is rewritten when the rules change"
+  Check ((Text (Join-Path $t '.claude/rules/guardrails-infra.md')) -match '# Infra v2') "scoped rules file is rewritten when it changes"
+  $r = Run-Sync $guard $t @('-DryRun')
+  Check ($r.out -match 'Scoped rules already current -> .*guardrails-infra\.md') "a dry run after a sync finds the scoped rules current"
+  # A CRLF source keeps its frontmatter first; a source with no frontmatter stops the run.
+  Put (Join-Path $guard 'rules/scoped/infra.md') "---`r`npaths:`r`n  - `"**/*.tf`"`r`n---`r`n`r`n# Infra v3`r`n"
+  $r = Run-Sync $guard $t @()
+  Check ($r.code -eq 0 -and (Text (Join-Path $t '.claude/rules/guardrails-infra.md')) -match '^---\r?\npaths:\r?\n  - "\*\*/\*\.tf"\r?\n---\r?\n[\s\S]*# Infra v3') "a CRLF scoped source keeps its frontmatter first"
+  Put (Join-Path $guard 'rules/scoped/bad.md') "# no frontmatter`n"
+  $r = Run-Sync $guard $t @()
+  Check ($r.code -ne 0 -and $r.out -match 'bad\.md has no frontmatter') "a scoped source without frontmatter stops the sync"
+  Remove-Item (Join-Path $guard 'rules/scoped/bad.md')
 
   # 4. -Init on the same repo: adapted files still survive; missing ones are laid down.
   $r = Run-Sync $guard $t @('-Init')

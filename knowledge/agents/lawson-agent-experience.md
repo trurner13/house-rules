@@ -14,3 +14,10 @@
 - **Package reusable knowledge as "blueprints":** skills, recipes, context, and architecture decision records (ADRs) the agent can pull from — your software "factory." (See `skills`.)
 
 **Source:** Dana Lawson — "Built for Humans. Now Agents Are Here.", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-lawson-agent-experience/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Audit + rollback.** Log every agent action and keep it reversible — if you can't explain or undo what an agent did, don't trust it in production. → [lawson](lawson-agent-experience.md)

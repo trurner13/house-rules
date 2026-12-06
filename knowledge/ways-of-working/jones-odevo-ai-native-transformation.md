@@ -18,3 +18,10 @@
 - **Expect to reinvent the SDLC** once adoption is real; watch for the new downstream bottleneck and AI-induced overwork.
 
 **Source:** Daniel Jones (re-cinq) and Tomasz (Odevo) — "More software, faster — Odevo's AI Native transformation", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-jones-odevo-ai-native-transformation/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Fundamentals first.** Don't scale agentic coding on a repo until it has CI/CD + a reliable way to ship, tests (so agents can tell they broke something), and shared coding standards — agents amplify weak delivery (DORA). → [jones](jones-odevo-ai-native-transformation.md)

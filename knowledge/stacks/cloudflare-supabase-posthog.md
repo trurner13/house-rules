@@ -132,3 +132,10 @@ Supabase guide, PostHog's MCP FAQ and API-key docs. Secondary, verify before rel
 specifics: the Supabase MCP support-ticket breach (originally General Analysis; read via
 [Pomerium's writeup](https://www.pomerium.com/blog/when-ai-has-root-lessons-from-the-supabase-mcp-data-leak))
 and the July 2026 Prisma shadow-database wipe.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **MCP servers are privilege grants — scope them in the connection, not the prompt.** Default every server to read-only, pinned to one project, and filtered to the tools you actually need, set in the connection string/config where the agent can't talk its way past it (Supabase `read_only` + `project_ref` + `features`; PostHog `mode=read-only` + org/project pinning). Widening scope is a deliberate act, never a default. → [stacks](cloudflare-supabase-posthog.md)

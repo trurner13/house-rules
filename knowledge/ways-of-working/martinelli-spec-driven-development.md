@@ -17,3 +17,10 @@
 Scope note: Martinelli scopes this to business applications, not products/tools. See also `evals` and skills/MCP setup.
 
 **Source:** Simon Martinelli — "Lessons from Spec-driven Development", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-martinelli-spec-driven-development/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Spec-first.** Drive non-trivial work from a written, version-controlled spec/plan that a human reviews and approves *before* the agent implements; the spec — not the code — is the durable source of truth and doubles as executable verification where possible. It is a living artefact, revised inside the loop as implementing teaches you something; a spec finished whole before coding starts is the anti-pattern, and the rule binds to no spec tool. Work in small, reviewable increments. → [farley](farley-vibe-coding-best-we-can-do.md), [martinelli](martinelli-spec-driven-development.md)

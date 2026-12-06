@@ -15,3 +15,10 @@ Run the three-act workflow Edouard Maleix describes:
 Audit yourself by walking all three dimensions in order — Identity & Diary, Pack/Curation/Render, Evals & Autonomy — and mark each as covered, partial, or missing. The value is in completeness; don't skip the weak ones. This is "compound engineering": each attributed mistake becomes durable collective intelligence. (See `evals-binary-criteria`.)
 
 **Source:** Edouard Maleix — "How AI-First Dev Teams Build Collective Intelligence — One Attributed Mistake at a Time", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-maleix-collective-intelligence/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Agents commit under their own identity.** Hosted agents can: a bot author with the human as co-author, every commit signed, a trailer linking the session log (GitHub's agent since Apr 2026; Claude's GitHub Action through its app). Local Claude Code cannot: it commits as the human with a `Co-Authored-By:` trailer naming the model, and that trailer is the attribution. Merge with merge commits, never squash, so trailers survive. Scoped access either way — clean attribution + audit. → [maleix](maleix-collective-intelligence.md)

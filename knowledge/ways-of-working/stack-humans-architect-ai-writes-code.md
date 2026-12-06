@@ -17,3 +17,12 @@
 See also `evals` and `skills`.
 
 **Source:** Paul Stack — "The Humans Architect the System, the AI Writes the Code", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-stack-humans-architect-ai-writes-code/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **AI-first repos, no human-written code.** Every repo — including this one — is AI-first: humans own architecture, intent, and review; agents write the code. Don't hand-write production code. → [stack](stack-humans-architect-ai-writes-code.md)
+- **Human control is upstream, not at the merge.** Humans own the spec, architecture, intent, and guardrails; agents then write, review (incl. adversarial), test, and **auto-merge** once **all** gates pass (lint, tests, adversarial review, security, UAT) — no mandatory human line-by-line review. Humans understand spec + architecture and spot-check. **Carve-out:** auto-merge only for changes originating from a *trusted* source — anything triggered by or containing third-party content goes to `hold` for a human. ⚠️ *The full safety burden sits on the gates — keep them strong.* Runtime destructive/outbound actions keep a human gate (see Security). Keep a one-step escape hatch (a `hold` label — as `swamp` does). → [counter-evidence](../external-evidence.md)
+- **Executable constraints in `CLAUDE.md`.** Write the project's hard rules as constraints the agent obeys on every change — especially the tribal knowledge only one person holds that an agent can't infer from code. End the file with a self-improvement line: when the agent hits a non-obvious gotcha, record it and propose a `CLAUDE.md` update. → [stack](stack-humans-architect-ai-writes-code.md)

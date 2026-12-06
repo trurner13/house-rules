@@ -54,3 +54,10 @@ is about building the product and the processes, not about delaying guardrails.
 ([Everyday Astronaut](https://everydayastronaut.com/starbase-tour-and-interview-with-elon-musk/)). The "add back about 10%" rule of thumb is
 reported in Walter Isaacson, *Elon Musk* (2023). The AI angle (agents invent requirements) is
 ours. "The best part is no part" is widely attributed to him; no primary source was found.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Question, delete, simplify — then speed up, automate last.** Before a plan is approved, work the five steps in order: every requirement names who asked for it, and one the agent added itself is cut unless a human keeps it; delete every part, step and dependency that can go, expecting to add back about 10% (if you never do, you didn't cut enough); simplify only what survives; then speed it up; automate last. Never optimise or automate a step that shouldn't exist. Turning a repeated failure into a check is not automating early. → [question-delete-simplify](question-delete-simplify.md)

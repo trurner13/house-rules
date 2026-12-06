@@ -48,3 +48,10 @@ the bigger one. Moving the tests to a cloud build service only moves the bill.
   `/code-review ultra` all run on Anthropic's cloud for money. An agent never starts one on its
   own: each needs a yes from a human, per run. This closes the gap the research pass found,
   where the kit offered these features and the rule did not say whether they counted.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **CI runs are a budget; never on paid cloud compute.** Builds, tests and deploys run on our own machine (a self-hosted runner on a laptop set up for it, private repos only), never on a cloud build service, a cloud machine started for a job, or paid hosted minutes. An agent never starts paid compute, and that includes Anthropic's cloud features (managed Code Review, routines, ultrareview): each needs a yes per run. If our machine is off, work waits. Check locally first; run CI once per change, on its finished head; merge ready changes through one integration branch; never re-run to see if it goes green. Plans state their run count first. Workflows skip docs-only changes and cancel superseded runs. → [ci-runs-are-a-budget](ci-runs-are-a-budget.md)

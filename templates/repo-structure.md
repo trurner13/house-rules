@@ -20,6 +20,7 @@ June 2026.
 ├── .claude/
 │   ├── rules/                     # modular rules, one topic per file (all auto-loaded)
 │   │   ├── 00-guardrails.md       #   VENDORED shared rules — synced from house-rules (don't hand-edit)
+│   │   ├── guardrails-<area>.md   #   VENDORED path-scoped shared rules (infra, skills, ci) — load only for matching files
 │   │   ├── <topic>.md             #   always-on (no frontmatter)
 │   │   └── <area>.md              #   path-scoped: YAML `paths:` globs → loads only when matching files are touched
 │   ├── skills/
@@ -91,7 +92,8 @@ June 2026.
   to human commits too, and doesn't depend on the agent's version.
 - **One source of truth, vendored** — the source of truth stays `rules/RULES.md` in
   the guardrails repo, but each repo carries a **synced copy** at
-  `.claude/rules/00-guardrails.md` (Claude Code auto-loads it). This is what makes the
+  `.claude/rules/00-guardrails.md` (Claude Code auto-loads it), plus `guardrails-<area>.md` copies of
+  `rules/scoped/` that load only when matching files are touched. This is what makes the
   rules work on any machine with a plain clone — no `~` import, no global setup. Don't
   hand-edit the vendored copy; re-sync it (`scripts/sync-guardrails.ps1`) when rules
   change. *(adopted: token efficiency / single source of truth)*
@@ -417,3 +419,15 @@ wholesale, which is worse than one that never runs.
 5. Verify with `/memory` (`00-guardrails.md` loaded) and `/doctor`.
 6. On every fresh clone of any repo, read `.claude/`, `.mcp.json` and `.githooks/` **before**
    opening it in an agent: the SessionStart hook runs on open.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Standard repo structure.** Lay out every repo to the standard `.claude/` layout — a lean `CLAUDE.md`, the guardrails vendored as `.claude/rules/00-guardrails.md` (auto-loaded, no import line), path-scoped rules in `.claude/rules/`, skills in `.claude/skills/`, custom subagents in `.claude/agents/`, committed `settings.json` (gitignore `settings.local.json`), hooks for hard guarantees. → [repo-structure](repo-structure.md)
+- **Name things one way.** Repos are `lowercase-with-hyphens`, `<product>-<part>` (`acme-api`), the same on GitHub and on disk. The root holds only entry docs (`README.md`, `CLAUDE.md`, `SPEC.md`) and config, beside shared `docs/`, `scripts/`, `tests/`, `issues/`; the code folder follows its framework and the README names it. No loose documents, archives or temp folders at the root. Branches are `<type>/<issue-id>-<slug>`; docs and scripts are kebab-case, code follows its language. Existing repos are renamed when next worked on, as a tracked issue. → [repo-structure](repo-structure.md)
+- **Usable by a human without Claude.** AI-first means agents *write* the code, not that only agents can *use* it. The README tells a person with no AI tool what the repo is and how to set up, run, test and deploy it in plain commands; every script runs by hand; nothing a human needs lives only in `.claude/`, a skill, a hook or agent memory. The test: clone it and get it running from the README alone. → [repo-structure](repo-structure.md)
+- **A fresh clone is the deliverable.** Anything a new machine needs to build, run, test or *understand* the project is committed, the spec, `issues/` and the whole `.claude/` kit included. Ignore only what is regenerable, genuinely per-machine (`settings.local.json`, `CLAUDE.local.md`, `.claude/worktrees/`) or secret; anything else in `.gitignore` is a defect. What a clone can't hold (secrets, large datasets) gets a *What this clone can't give you* section in the README: what it is, where it lives, who grants access. → [repo-structure](repo-structure.md)
+- **Ask git what's ignored — never read `.gitignore`.** `git check-ignore -v <path>` is the only authority: nested ignore files, `.git/info/exclude` and machine-global excludes all decide the answer, and none show in the repo's `.gitignore`. Before any handover, read `git ls-files --others --ignored --exclude-standard`, then prove it by cloning clean and running the documented setup. The traps (negations under an excluded folder, ignoring never untracks) are in the note. → [repo-structure](repo-structure.md)
+- **Never hard-code a branch or a worktree.** No path, import root, default or launcher names a branch or the worktree it lives in (`C:\repo-wt-feature`, `.claude/worktrees/…`, `feat/2026-…`): it breaks the day the branch merges and the worktree goes — one repo had over a hundred scripts that did. Code finds its repo from its own location (`Path(__file__).parents[n]`, `$PSScriptRoot`, `%~dp0`, `$(dirname "$0")`) or from config, and a test fails on a worktree path in any runnable file. Records (docs, decision pages) may still say where a file *was*. → [repo-structure](repo-structure.md)

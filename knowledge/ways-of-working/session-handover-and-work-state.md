@@ -167,3 +167,10 @@ was pursued in depth. Diagnosed 2026-08-14 against git 2.52.0 and Claude Code v2
 (hook blocking behaviour, worktree cleanup rules and `.worktreeinclude` verified against
 the live docs that day). The git failure modes were reproduced directly rather than
 inferred.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Isolated environment per agent — reconcile before you create it, close it when you finish.** Each agent/task gets its own worktree at `.claude/worktrees/<issue-id>` (never beside the repo); never two in one working dir. **Before** creating one, reconcile what exists (worktrees, dirty trees, un-pushed commits, open issues) and resume it rather than open a rival; name the worktree after the issue so `--worktree` reopens it. Close it empty; the harness removes clean merged ones. Never `add --force`/`--detach`; never `remove --force` on another session's worktree: it silently destroys their work. A dirty leftover of your own that the harness kept, you inspect, then force-remove as its docs say. → [marsden](../agents/marsden-agent-desktops.md), [session-handover](session-handover-and-work-state.md)

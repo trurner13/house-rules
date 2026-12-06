@@ -32,3 +32,10 @@ registrar" waits on a human every time, so the migration never finishes.
 
 **Source:** Adopted 2026-07-27, after a domain migration repeatedly stalled on manual
 registrar steps. Not from a conference talk — this one is from our own incident.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **DNS lives in code, not in a registrar's web UI.** The registrar does **two things only: point nameservers at a managed zone** (Cloud DNS or equivalent) **and hold the DNSSEC DS record**; it is a different company from the zone host, so nameservers can still be moved when the host is down (Clerk lost 2.5 h in Feb 2026 because the two were one). Every record after that changes in the zone, by an agent, reviewably. **Never** hand-edit records at the registrar and never write a runbook step that does — if a domain still needs one, migrate the zone instead (replicating **every** record, MX/SPF/DKIM/DMARC included, and verifying mail flows *before* delegating). → [dns-in-code](dns-in-code-not-registrar.md)

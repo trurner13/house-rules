@@ -277,3 +277,10 @@ pretending the gate is total.
 - **Do not add a `HANDOFF.md` alongside this.** A handoff doc plus a continuously-updated
   tracker gives you two sources that disagree, and the no-duplication rule that would
   prevent it is unenforceable. `next:` plus the `## Log` **is** the handover.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **One issue, one file, in the repo.** Every issue — *including the ones you spotted and are not pursuing* — is captured before the session moves on, as `issues/<YYYY-MM-DD-xxxx>.md`: a state, one line of why, one line of `next:`. A directory, not one file: two worktrees appending to one `ISSUES.md` conflict every time. Transitions append to an in-file `## Log`, because squash-merge destroys the git history. Create, move and list issues with one deterministic command (`check-issues.py` is its start). Read it at session start, and never let a tracker live where `grep` can't read it. Beside it the coordinator keeps one short **working list** (`docs/now.md`): single writer, one issue id per line, updated at every event, checked against the worktrees. → [issue-tracker](issue-tracker.md)

@@ -289,3 +289,10 @@ is already in place. Otherwise the startup check is the right depth.
 **The create-time reconciliation gate** (a `PreToolUse` matcher, or `WorktreeCreate`) is
 likewise optional. Naming worktrees after the issue id already makes `--worktree` reopen
 the existing one, which fixes most of the problem for the price of a convention.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Checkpoint before the turn ends; never trust the exit.** Work survives only as a pushed commit on a branch. Whenever the tree is dirty, `git add -A` and commit a `wip(...)` checkpoint carrying a `Next-Step:` trailer, then push. Never `git commit -am` (skips new files), never `--no-verify` (it disables the message gate too), never checkpoint over an unresolved conflict. **The gate that actually holds is the *next* session's start** — a read-only check surfacing dirty trees, un-pushed commits and stale worktrees, because you can't guarantee a clean shutdown but you can guarantee recovery. Session-end hooks can't block and may never fire. → [session-lifecycle](session-lifecycle.md)
