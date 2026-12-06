@@ -11,10 +11,11 @@ outcome in its training data. Inverting the objective — you are trying to *bre
 changes what it looks for. And because the reviewer is cheap and parallel, you can afford
 several with different lenses, which is the one thing a single human reviewer can't do.
 
-**How many, and which models** (rule change 2026-11-20): three reviewers in parallel, one each
-on Claude Opus, Sonnet and Haiku, given the same prompt; add Fable as a fourth when the change
-is in the full-review tier of *Scale the gate to the blast radius* (spend, irreversible writes,
-auth, live customer surfaces). Merge their findings, noting which models raised each one; a
+**How many, and which models** (later cut from three to two over token spend): two
+reviewers in parallel, on Claude Sonnet and Haiku, given the same prompt; add Opus as a third when
+the change is in the full-review tier of *Scale the gate to the blast radius* (spend, irreversible
+writes, auth, live customer surfaces). Fable only for rare, deeply technical work, and only when
+a person asks for it. Merge their findings, noting which models raised each one; a
 finding only one or two raised, or raised with low confidence, goes to a skeptic agent that
 tries to refute it. This replaces "a reviewer of a different model family": nothing here runs a
 second provider, and being Claude-only is now a recorded choice. The cost is shared blind spots,
@@ -109,3 +110,12 @@ the reviewer finds the same category of bug forever, and you pay for it every ti
 (review the base branch, not the diff), the `swamp` reference implementation (structured
 verdicts, hard gates, untrusted-input hardening); the ~5-round cap and the refutation pass
 are ours.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Adversarial reviewer agent.** Two read-only reviewers on different Claude models (Sonnet, Haiku) try in parallel to *prove the change is wrong, unsafe, or incomplete* across set dimensions; Opus joins for the blast-radius full-review tier; Fable rarely, when a person asks for it. One family shares blind spots; the review says so. Every finding cites file and line or does not count; after round one only serious findings are raised; the loop stops when findings resolve, a round brings nothing new, a human approves, or at **our own** ~5-round cap → escalate. Scope it to correctness. **Running the reviewers is part of this rule, never a permission to seek.** Blocked? Say the review did not run. → [how to run it](adversarial-review.md), [dimensions](../../templates/agent-constraints/adversarial-dimensions.md)
+- **Scale the gate to the blast radius.** Match review depth to what a change costs *if it is wrong*, judged by reversibility — full lenses, with Opus as a third reviewer, for spend, irreversible writes, auth and live customer surfaces; one lens behind a flag or a fast rollback; for layout and copy, ship it and look, because that *is* the faster verification. It cuts both ways: a one-line `?? true` emptied a live merchant's catalogue, so a small diff earns no discount — but an expensive review of a cheap, reversible failure is waste that reads as diligence. → [adversarial-review](adversarial-review.md)
+- **Review the merged result with the whole repo in view, withholding the author's framing** (for critical/adversarial review): PR titles, descriptions and commit messages bias an LLM reviewer, and diff-only review misses cross-file bugs — give the reviewers the merged tree and the spec, not the author's story of the change. → [talk](https://www.youtube.com/watch?v=akZ85mG5HXY&t=10787s), [research 2026-10](../research-rules-still-current-2026-10.md)

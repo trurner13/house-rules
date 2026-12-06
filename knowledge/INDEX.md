@@ -19,7 +19,7 @@ London, June 2026** (31 talks via the Tessl registry) plus ongoing notes.
 - [luebken-embedding-pi-coding-agent](agents/luebken-embedding-pi-coding-agent.md) — embed a coding agent into a product via four primitives (setup, tools, extensions, sessions).
 - [maple-harness-engineering](agents/maple-harness-engineering.md) — harness engineering: make "good" legible to agents and surface guardrails just-in-time.
 - [marsden-agent-desktops](agents/marsden-agent-desktops.md) — give every agent its own desktop; a seven-dimension design space for server-side agents.
-- [opus-drives-cheaper-helpers](agents/opus-drives-cheaper-helpers.md) — adopted as *Triage the models and agents for each job*: a strong model leads and hands independent legwork to cheaper helpers, checking what comes back. Enforced kit: [templates/model-policy/](../templates/model-policy/README.md).
+- [opus-drives-cheaper-helpers](agents/opus-drives-cheaper-helpers.md) — *adopted:* the lead picks the model for every helper by judgment (no tiers or hooks force it); the failure to avoid is not choosing. Kit: [templates/model-policy/](../templates/model-policy/README.md).
 
 ## RAG & data
 - [douglas-training-ai-on-your-own-code](rag/douglas-training-ai-on-your-own-code.md) — capture agent sessions via a telemetry proxy and fine-tune small local models (QLoRA, SFT vs DPO).

@@ -14,3 +14,10 @@
 - **Measure adoption, not vanity metrics.** Commits, PRs, and token counts are noise; the real signal is whether the thing is used. See `evals`.
 
 **Source:** Christopher Batey — "Building Product Teams in the Age of AI: What We Had to Relearn Every Quarter", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-batey-building-product-teams-age-of-ai/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Swappable harness; deliberate provider coupling.** Use an open-source/swappable agent harness so you can change model providers quickly; treat lock-in as a documented choice; don't bake LLM calls into the product without a deliberate decision; run a periodic cross-model eval to catch model drift / provider lock-in. Lock-in now sits in the harness (context, memory, agent definitions) more than the model: at each model release re-test the harness, not just the model, and strip parts that are no longer load-bearing. → [batey](batey-building-product-teams-age-of-ai.md)

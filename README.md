@@ -14,7 +14,7 @@ must hold gets an executable check behind it.
 
 | | |
 |---|---|
-| [`rules/RULES.md`](rules/RULES.md) | The 58 rules themselves. One or two lines each, every one linking to the note behind it. This is the file that gets vendored. |
+| [`rules/RULES.md`](rules/RULES.md) | The 55 always-on rules, one line each, every one linking to the note behind it. This is the file that gets vendored. Four more rules that matter only for certain files (infrastructure, skills and tools, CI) are in [`rules/scoped/`](rules/scoped/) and load only when such files are touched; [`rules/RULES-plain-english.md`](rules/RULES-plain-english.md) explains all 59 for a person. |
 | [`templates/hooks/`](templates/hooks/) | The enforcement. Dependency-free Python and shell (the sync script beside them is PowerShell): a completeness gate that asks whether a fresh clone would actually work, a tracker well-formedness gate, commit-message, pre-commit and pre-merge hooks. The kit can also archive session transcripts to a folder in the user's home directory; that hook is off by default, and what it stores is the whole transcript (code, command output, everything the agent read), unencrypted, with no purge. |
 | [`knowledge/`](knowledge/INDEX.md) | The reasoning behind the rules, one idea per file. Read on demand, deliberately kept out of the always-on rules file so it does not cost context in every session. |
 | [`templates/agent-constraints/`](templates/agent-constraints/README.md) | The operational conventions: planning, triage, verification and gates, issue tracking, session lifecycle, adversarial review dimensions. |

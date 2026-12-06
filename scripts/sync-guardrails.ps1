@@ -6,6 +6,9 @@
     Always   : writes the rules to <repo>/.claude/rules/00-guardrails.md (Claude Code
                auto-loads it), rewriting the deep-dive links to absolute GitHub URLs
                so they resolve from any repo/machine.
+    Always   : writes each rules/scoped/<area>.md to <repo>/.claude/rules/guardrails-<area>.md,
+               its `paths:` frontmatter first, so Claude Code loads it only when matching
+               files are touched (rules for infrastructure, skills and CI only).
     Always   : ALSO fills gaps in the target's agent-constraints/ (the "how" — triage /
                planning / adversarial / implementation / verification-and-gates, plus the
                cross-cutting issue-tracker + session-lifecycle). Copies only files the
@@ -258,6 +261,47 @@ if ($DryRun) {
     throw "Rules file did not update: $dest"
   }
   Write-Host "Synced rules -> $dest"
+}
+
+# --- path-scoped rules (always) ---------------------------------------------------
+# rules/scoped/<area>.md -> .claude/rules/guardrails-<area>.md. Generated like the rules file
+# above (always written, never adapted), but each keeps its `paths:` frontmatter at the very
+# top, so Claude Code loads it only when matching files are touched: the banner goes after it.
+# Links: ](../../x) is the repo root and ](../x) is rules/, both made absolute.
+$scopedSrc = Join-Path $root 'rules/scoped'
+if (Test-Path -LiteralPath $scopedSrc) {
+  $scopedBanner = '<!-- VENDORED from house-rules (rules/scoped/{0}). Loads only when files matching the paths above are touched. DO NOT edit here: edit the source repo and re-run scripts/sync-guardrails.ps1. -->'
+  $scopedNames = @()
+  foreach ($f in (Get-ChildItem -LiteralPath $scopedSrc -Filter '*.md' -File | Sort-Object Name)) {
+    $text = (Get-Content -Raw -Encoding UTF8 -LiteralPath $f.FullName).Replace("`r`n", "`n")
+    $m = [regex]::Match($text, '^(---\n[\s\S]*?\n---\n)')
+    if (-not $m.Success) { throw "rules/scoped/$($f.Name) has no frontmatter; it would load at every launch" }
+    $body = $text.Substring($m.Length)
+    $body = $body -replace '\]\(\.\./\.\./', "]($base"
+    $body = $body -replace '\]\(\.\./', "]($($base)rules/"
+    $out = $m.Value + "`n" + ($scopedBanner -f $f.Name) + "`n" + $body.TrimStart("`n")
+    $out = $out.Replace("`n", [Environment]::NewLine)
+    $target = Join-Path $destDir "guardrails-$($f.Name)"
+    $scopedNames += "guardrails-$($f.Name)"
+    if ($DryRun) {
+      $same = (Test-Path -LiteralPath $target) -and ((Get-Content -Raw -Encoding UTF8 -LiteralPath $target).Replace("`r`n", "`n") -ceq $out.Replace("`r`n", "`n"))
+      if ($same) { Write-Host "Scoped rules already current -> $target" }
+      else       { Write-Host "would write scoped rules -> $target" }
+    } else {
+      New-Item -ItemType Directory -Force -Path $destDir | Out-Null
+      [IO.File]::WriteAllText($target, $out, (New-Object Text.UTF8Encoding($false)))
+      if ([IO.File]::ReadAllText($target) -cne $out) { throw "Scoped rules file did not update: $target" }
+      Write-Host "Synced scoped rules -> $target"
+    }
+  }
+  # A scoped file dropped upstream is reported, not deleted: the sync never deletes.
+  if (Test-Path -LiteralPath $destDir) {
+    foreach ($g in (Get-ChildItem -LiteralPath $destDir -Filter 'guardrails-*.md' -File)) {
+      if ($scopedNames -notcontains $g.Name) {
+        Write-Host "  ? .claude/rules/$($g.Name) is not in the kit's rules/scoped/ - left in place (if the kit dropped it, delete it)"
+      }
+    }
+  }
 }
 
 # --- agent-constraints -----------------------------------------------------------

@@ -27,6 +27,10 @@ and **performance** walkthroughs of the running app, docs upkeep, dependency hyg
 - **Safety enables speed, not the opposite**: "the better the quality of the rails, the
   faster your train can go." Rails are the enabler of throughput, not the brake.
 
+- **Keep scheduled jobs quiet and cheap**: a routine stays silent unless it finds something,
+  so nobody reviews fifty empty reports a week. Once a routine is stable, turn it into a plain
+  script with no AI in the run. Rank routines by tokens per week and trim the top one.
+
 ## The framing: repo as an automated factory
 
 Model the repo as a production line and yourself as a **flow designer** — spot

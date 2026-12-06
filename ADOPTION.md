@@ -97,8 +97,8 @@ out of date, `!` needs a hand.
 
 **Safe to re-run.** Two categories behave differently, and the distinction matters:
 
-- **Generated machinery is refreshed every run** — `.claude/rules/00-guardrails.md` and
-  the three hook scripts. Never hand-edit these; your changes are overwritten by design.
+- **Generated machinery is refreshed every run** — `.claude/rules/00-guardrails.md`, the
+  scoped `.claude/rules/guardrails-<area>.md` files and the three hook scripts. Never hand-edit these; your changes are overwritten by design.
   They must track the source, because *a stale hook does not fail loudly* — an early
   version of the digest resolved the repo from the caller's working directory and
   cheerfully reported a **different repository's** state. If a repo needs different
@@ -111,6 +111,7 @@ It installs:
 | What | Where | Purpose |
 |---|---|---|
 | The adopted rules | `.claude/rules/00-guardrails.md` | Auto-loaded by Claude Code every session |
+| The scoped rules | `.claude/rules/guardrails-<area>.md` | Loaded only when files matching their `paths:` are touched (infrastructure, skills and tools, CI) |
 | Phase + cross-cutting conventions | `agent-constraints/*.md` | The operational "how", for the repo to adapt |
 | Session-start digest | `.claude/hooks/session-start.py` | Prints open issues, in-flight work, rules on trial and branches ahead of main into the agent's context |
 | Session-end archive (opt-in) | `.claude/hooks/session-end.py` | Laid down but not wired: when a repo adds the `SessionEnd` block from the script's header to `settings.json`, each transcript is copied to `~/.claude/session-archive/<repo>/` in the user's home folder. Off by default; it stores everything the agent read and ran, unencrypted, with no purge |

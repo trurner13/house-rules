@@ -32,3 +32,10 @@ rebuild something that was deliberately rejected.
 ## Source
 
 - Harness engineering beyond code - product & design constraints for agents (recording): https://www.youtube.com/watch?v=tf6VNGH3tRk
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Product/design context is first-class.** Much of what an agent needs isn't in the repo — design systems, accessibility rules, "why not to build this" — it lives in Figma/Linear/Notion/CRM. Distil that external context to skill-sized (signal over noise) and eval it; connect design components to their code components; and flow technical-effort context *back* to PMs so they can decide when **not** to build. The conduit is MCP (Figma with Code Connect, Linear and Notion all ship one): connect read-only where offered (Linear) and treat the rest as privilege grants under the MCP rule. → [sloan](sloan-product-design-context.md)

@@ -1,11 +1,14 @@
 # The rules, in plain English
 
-All 58 rules from [RULES.md](RULES.md), written for a person rather than an agent.
+All 59 rules from [RULES.md](RULES.md) and [rules/scoped/](scoped/), written for a person rather than an agent.
 Each says what the rule asks for and why it matters. The detail and the evidence
 behind every rule are in the linked notes in `RULES.md`.
 
 `RULES.md` is still the version that counts. It's the one copied into every repo and
-read by the AI in every session. This file is the readable companion. Each entry ends
+read by the AI in every session, so it holds one short line per rule. Four
+rules that matter only for certain files (infrastructure, skills and tools, CI) moved to
+`rules/scoped/`, which the AI reads only when it touches such files; they are marked
+*(only for … files)* below. This file is the readable companion. Each entry ends
 with the rule's name in `RULES.md`, and an automatic check fails if a rule is added,
 renamed or removed there without being updated here.
 
@@ -101,6 +104,11 @@ renamed or removed there without being updated here.
   the plan itself turns out wrong, the plan gets changed openly. *Why:* the typical AI
   failure isn't bad code but busy, irrelevant work while the real goal goes untouched.
   (In RULES.md: "Check altitude every turn — does this still serve the spec?")
+- **One order of priorities: safety, correctness, tokens, speed.** The AI never gives up
+  safety (the security rules and the points where it must ask a human) or a correct
+  result to save money or time. After those, it takes the cheaper route over the faster
+  one. When it isn't obvious, it says which priority decided. *Why:* every session then
+  makes the same trade-offs, and you can predict what it will give up. (In RULES.md: "When goals clash: safety, then correctness, then tokens, then speed")
 
 ## Infrastructure
 
@@ -120,10 +128,10 @@ renamed or removed there without being updated here.
   must-follow rules, especially the knowledge that lives only in one person's head.
   When the AI hits a surprise, it records it there. *Why:* the AI can't know what was
   never written down. (In RULES.md: "Executable constraints in `CLAUDE.md`")
-- **Other AIs try to prove the work wrong.** Three reviewers, each a different Claude
-  model (Opus, Sonnet and Haiku), look at the same time for ways the change is wrong,
-  unsafe or incomplete. For changes where a mistake would be costly, Fable joins as a
-  fourth. They can only read, never change anything. Every finding must point to the
+- **Other AIs try to prove the work wrong.** Two reviewers, each a different Claude
+  model (Sonnet and Haiku), look at the same time for ways the change is wrong,
+  unsafe or incomplete. For changes where a mistake would be costly, Opus joins as a
+  third; Fable only for rare, deeply technical work, when a person asks for it. They can only read, never change anything. Every finding must point to the
   exact file and line or it doesn't count, and after the first round only serious
   findings are raised. The back-and-forth stops when it's resolved, when a round turns
   up nothing new, after about five rounds, or when a person decides. Running the
@@ -134,7 +142,7 @@ renamed or removed there without being updated here.
   reviewer agent")
 - **Check harder where mistakes cost more.** Review depth depends on what a mistake
   would cost and whether it can be undone. Money, anything irreversible, logins and
-  live customer-facing features get the full review, with Fable as a fourth reviewer. A
+  live customer-facing features get the full review, with Opus as a third reviewer. A
   change behind an on/off switch gets a lighter one. Wording and layout just ship and
   get looked at. A tiny change still counts: one small line once emptied a live shop's
   catalogue. *Why:* too little review breaks things, too much wastes time while looking
@@ -168,7 +176,7 @@ renamed or removed there without being updated here.
   switch and scheduled runs with every connected service open: the switch stays off, and
   a scheduled run only counts as safe once its connections are cut back to what it needs
   to read. *Why:* steady background upkeep, without handing over the keys.
-  (In RULES.md: "Continuous AI — a third pillar beside CI/CD")
+  *(only for CI files)* (In RULES.md: "Continuous AI — a third pillar beside CI/CD")
 - **Never give the same feedback twice.** Every repeated correction, incident or failed
   build becomes an automatic check so it can't happen again. *Why:* a correction that
   lives only in a conversation will be needed again.
@@ -176,9 +184,10 @@ renamed or removed there without being updated here.
 - **Do things in parallel by default.** Split work into independent pieces and have
   several AI sessions work on them at once. Go one-at-a-time only when pieces touch
   the same files, depend on each other, or wait on a design decision. Keep each batch
-  small enough for the checks to keep up. Parallel means each session in its own separate
-  copy of the repo, never Claude Code's "agent teams", which share one copy and wave each
-  other's plans through; a team-mate is never the one who reviews. Which AI model does each piece is decided by the triage rule below. *Why:* AI time is cheap
+  small enough for the checks to keep up. Claude Code's "agent teams" are allowed for any
+  work. Team-mates share one copy of the repo and wave each other's plans
+  through, so each one gets its own files and work is saved often; a team-mate is never
+  the one who reviews. Which AI model does each piece is decided by the triage rule below. *Why:* AI time is cheap
   and waiting isn't. The real limit is how fast work can be checked, not how many agents
   you can start. (In RULES.md: "Parallelise by default")
 - **Test runs are a budget; never on paid cloud computers.** Builds, tests and releases
@@ -207,26 +216,27 @@ renamed or removed there without being updated here.
   session is the real safety net: it shows anything left unsaved. *Why:* sessions crash
   or get closed, and work that only exists on one screen is lost.
   (In RULES.md: "Checkpoint before the turn ends; never trust the exit")
-- **One branch, one piece of work, merged the day it's approved.** A branch holds one
-  piece of work: one step of the plan, one feature or one decision. When the person
-  says yes to it, it is merged into the main version that same day, and the next piece
-  starts fresh from the main version, never stacked on top of a branch still waiting. A
-  branch is never merged into another branch (the one exception is a branch that only
-  gathers finished, approved changes to test them together once, and is merged or deleted
-  that day), and databases or live settings are only
-  ever reloaded from the main version. Each session starts by showing how far every
-  branch has drifted from main; one more than two days or one approved piece ahead is
-  raised as a merge question before new work. *Why:* on one project, several approved
-  pieces of work piled up unmerged on one branch, and shared data was loaded from that
-  branch, so what was being served no longer matched main. (In RULES.md: "One branch, one increment,
-  merged on its yes")
+- **One branch, one piece of work, merged the day its checks pass.** A branch holds one
+  piece of work: one step of the plan, one feature or one decision. Once every automatic
+  check passes, the AI merges it into the main version itself, that same day, without
+  asking (a "hold" label stops it). The next piece starts fresh from the main version,
+  never stacked on top of a branch still waiting. A branch is never merged into another
+  branch (the one exception is a branch that only gathers finished changes to test them
+  together once, and is merged or deleted that day), and databases or live settings are
+  only ever reloaded from the main version. Each session starts by showing how far every
+  branch has drifted from main; one that passed its checks but isn't merged, or is more
+  than two days old, is merged or raised before new work. *Why:* on one project, several
+  approved pieces of work piled up unmerged on one branch, and what was being served no
+  longer matched main; and asking a person to approve every merge was a large share of
+  the questions they were being asked.
+  (In RULES.md: "One branch, one increment, merged when green")
 - **Build tools the AI can use well.** Tools are few and broad, loaded only when needed,
   rather than many narrow ones; each has a clear name and description, returns
   predictable results, and gives error messages the AI can learn from. Tools that delete
   are kept separate from tools that draft by our own checks, not by the tool's own
   say-so, and the AI never gets a tool it shouldn't use. *Why:* a confusing tool leads to
   confident mistakes, and too many tools crowd out the work.
-  (In RULES.md: "Design tools/skills for the agent")
+  *(only for skills and tools files)* (In RULES.md: "Design tools/skills for the agent")
 - **Reviewers look at the finished result, not the author's story of it.** A serious
   review reads the code as it would be after the change, with the whole repo in view, and
   is not shown the author's title, description or commit messages. *Why:* the author's
@@ -234,11 +244,14 @@ renamed or removed there without being updated here.
   edited lines misses bugs that span files.
   (In RULES.md: "Review the merged result with the whole repo in view, withholding the author's framing")
 - **Pick the right AI model, and the right number of agents, for each job.** The AI in
-  charge is always a strong model. It gives each piece of work the model that suits it:
-  Haiku for simple, mechanical sweeps, Sonnet for routine work, Opus for judgment,
-  Fable for the hardest or most costly-if-wrong. A job only moves to a cheaper model
-  once there is a check that says what a correct result looks like, and a helper's work
-  is checked before it is used. Work that is one chain of steps stays with one agent,
+  charge is Opus. It chooses a model for every helper it starts, job by job, weighing
+  what the job needs against what it costs: Haiku, Sonnet or Opus (Fable only when a
+  person asks). Building,
+  searching and reviewing usually go to Sonnet or Haiku. There is no table or automatic
+  check forcing the choice, because there is too much nuance for fixed rules. A helper
+  started without a model runs on the lead's own model (unless the machine sets a default,
+  such as Sonnet), so it names one every time: otherwise most helper work quietly ends up
+  on Opus without anyone deciding it. A helper's work is checked before it is used. Work that is one chain of steps stays with one agent,
   because splitting it costs up to ten times more and does worse; independent pieces
   and reviews are spread across several. Every agent runs visibly with only the access
   it needs. *Why:* the strongest model is wasted on legwork and a weak one is dangerous
@@ -259,7 +272,7 @@ renamed or removed there without being updated here.
 - **Knowledge about live systems is written down where the AI can look it up.** For
   anything running for real: what the services are, their settings, past incidents and
   where the logs go. *Why:* otherwise it's tribal knowledge the AI can't reach.
-  (In RULES.md: "Production context is a first-class, queryable artifact")
+  *(only for infrastructure files)* (In RULES.md: "Production context is a first-class, queryable artifact")
 - **Be able to switch AI providers.** Use tooling that lets you change AI company
   quickly, and treat being tied to one as a deliberate, written-down choice. Don't build
   AI calls into the product without deciding to, and re-test across models from time to
@@ -317,7 +330,7 @@ renamed or removed there without being updated here.
   one installed there quietly wins over a repo skill with the same name, and claude.ai
   now copies account skills onto the machine unless that is switched off. The skill's
   name must match its folder name, as the open standard requires. *Why:* a skill
-  changes how the AI behaves, so it needs the same care as code. (In RULES.md: "Skills are code")
+  changes how the AI behaves, so it needs the same care as code. *(only for skills and tools files)* (In RULES.md: "Skills are code")
 
 ## Security
 
@@ -347,23 +360,21 @@ renamed or removed there without being updated here.
   only gets the ability they unlock. *Why:* anything the AI can see can end up in a log
   or a leak. (In RULES.md: "Keep secrets/tokens out of model context")
 - **Check skills like any outside software.** Review everything a skill contains, not
-  just its description, and re-check each update. Get software libraries from a source
-  that scans them and waits for new releases to settle; no skill store does that yet, so
-  a skill is pinned to one exact version and every update is re-read before it is taken.
-  Some skill actions run before the AI even reads the skill, so "the AI will refuse" is
+  just its description, and re-check each update. Some skill actions run before the AI even reads the skill, so "the AI will refuse" is
   not protection. *Why:* a skill is someone
   else's code running with your AI's access.
   (In RULES.md: "Vet skills like untrusted dependencies")
-- **A person approves the risky actions, at the edge of the walls.** Where the AI works
-  inside a sandbox (a walled-off area it can't escape), its commands run without
-  asking, because they can't do real harm. A person is asked only when something would
-  go beyond the walls: running outside the sandbox, sending anything out, anything that
-  can't be undone, or changes through connected services. On a machine with no sandbox,
-  such as Windows without WSL2, every command still needs a yes and the AI is never
-  given outsiders' material. Keep those prompts few enough that each is actually read;
-  where that's impossible, remove the ability rather than add another prompt. *Why:*
-  people who click "approve" all day stop reading, and that's now the known way these
-  safeguards fail. (In RULES.md: "Human gate on the dangerous legs")
+- **A person is asked about four things only.** The AI stops and asks before spending
+  money, before sending a message or post that reaches a real person, before changing a
+  live system or real customers' data, and before deleting anything git doesn't keep
+  (unsaved work, databases, files outside the project). Everything else goes ahead and is
+  reported afterwards: merging once checks pass, uploading work, tidying old branches,
+  private pages, the next step of a plan already agreed. This rule is the standing "yes"
+  for all of that. On a machine with no sandbox, such as Windows
+  without WSL2, the AI is never given outsiders' material. Keep those prompts few enough
+  that each is actually read; where that's impossible, remove the ability rather than add
+  another prompt. *Why:* people who click "approve" all day stop reading, and that's now
+  the known way these safeguards fail. (In RULES.md: "Human gate on the dangerous legs")
 - **Treat anything being reviewed as possibly hostile.** In any AI review, the change,
   its description and comments may contain attempts to manipulate the reviewer. Flag
   them, and give the reviewer read-only access. *Why:* hidden instructions in a change

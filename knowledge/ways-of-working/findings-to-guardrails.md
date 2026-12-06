@@ -89,3 +89,11 @@ subtly wrong in a way nobody discovers for months.
 Patrick Debois (fix the system, not the code), Stephane Jourdan et al. (crank the
 deterministic gates up), Edouard Maleix (turn attributed mistakes into reusable team
 knowledge), plus our own practice.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Never give the same feedback twice.** Turn every recurring correction — and every incident, failed build, or prod error — into a durable lint/test/guardrail so it can't recur (an *enforced* check, not just advisory — e.g. encode architectural boundaries and required headers as failing tests, not advice). Proactively crank deterministic quality gates up (strict linting, code-health) as the default backstop. → [findings-to-guardrails](findings-to-guardrails.md), [maple-harness](../agents/maple-harness-engineering.md)
+- **Schedule drift/debt reviews ("garbage collection").** Per-change gates miss the tech debt fast AI coding accumulates — so run periodic, off-critical-path reviews (modularity, dependency freshness, security, "is this still easy to change?", "can a human still explain it?" — cognitive debt) with a team process to triage what they find; `/doctor prompt-audit` is the same review for instruction files. → [bockeler](https://www.youtube.com/watch?v=tFffUnSq7VA)

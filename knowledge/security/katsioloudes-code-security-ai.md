@@ -16,3 +16,10 @@
 - Keep a human in the loop; AI changes the scene but does not replace security testing. Relates to `evals`.
 
 **Source:** Joseph Katsioloudes — "Code Security Reinvented: Navigating the era of AI", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-katsioloudes-code-security-ai/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Least privilege.** Run agents, MCP servers, and skills sandboxed and scoped to their task — read-only where possible, no secrets, narrow declared outputs. → [katsioloudes](katsioloudes-code-security-ai.md)

@@ -94,3 +94,11 @@ what to do with each failure so it can't recur.
 **Source:** Dave Farley (vibe coding: treat the AI like a compiler — verification is the
 whole game), Paul Stack (tests as the source of truth; three-gate UAT), Justin Cormack
 ("When Tests Lie" — never tolerate a flaky test), plus our own practice.
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Tests are the source of truth.** Never let the agent weaken a test to pass — fix the regression in the code; run the built artifact as a real user (UAT) before release — acceptance + adversarial "break-it" + performance gates, because a green unit suite isn't "done" (swamp shipped 3 bugs that passed unit tests) — and add a smoke test that boots the built artifact; a security fix is checked twice (the hole is closed *and* behaviour is unchanged: unaided, agents managed both 26% of the time); run tests in your own pipeline, not via the agent; specs cover non-functional needs (performance, security). → [testing-ai-written-code](testing-ai-written-code.md), [farley](../ways-of-working/farley-vibe-coding-best-we-can-do.md)
+- **Never tolerate a flaky test.** Fix or delete a flaky test immediately — never retry-until-green. The agent's training data is full of devs ignoring flakes, so it will too unless this is an enforced rule; keep the suite fast and run it often so flakes surface. → [cormack](https://www.youtube.com/watch?v=xHxfeWtkXrM)

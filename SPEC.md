@@ -21,11 +21,15 @@ then **vendored into every other repo** so all of them are built the same way
 ## Design (two layers + distribution)
 
 - **Rules** — [`rules/RULES.md`](rules/RULES.md): short, universal, always-on
-  directives. One line per rule, linking to the deeper note. Kept lean (enforced).
+  directives. One line per rule, linking to the deeper note. Kept lean (enforced). Rules that
+  matter only for certain files live in [`rules/scoped/`](rules/scoped/) and load only when such
+  files are touched; [`rules/RULES-plain-english.md`](rules/RULES-plain-english.md) is the
+  human-readable companion.
 - **Knowledge** — [`knowledge/<topic>/`](knowledge/INDEX.md): the reasoning, examples,
   and nuance behind each rule. Read on demand.
 - **Distribution** — the rules are **vendored** into each consuming repo as
-  `.claude/rules/00-guardrails.md` (auto-loaded by Claude Code), and the operational
+  `.claude/rules/00-guardrails.md` (auto-loaded by Claude Code), the scoped rules as
+  `.claude/rules/guardrails-<area>.md`, and the operational
   "how" ships as [`templates/agent-constraints/`](templates/agent-constraints/README.md).
   Both are laid down by [`scripts/sync-guardrails.ps1 -Init`](scripts/sync-guardrails.ps1)
   and work on any machine from a plain clone. Full flow: [ADOPTION.md](ADOPTION.md).
@@ -49,7 +53,9 @@ then **vendored into every other repo** so all of them are built the same way
   [`.github/workflows/checks.yml`](.github/workflows/checks.yml) — nothing proceeds on red:
   - markdown lint of the published surface (entry docs + rules + templates),
   - internal links must resolve ([`scripts/check-links.mjs`](scripts/check-links.mjs)),
-  - `RULES.md` stays lean ([`scripts/check-rules-lean.mjs`](scripts/check-rules-lean.mjs)).
+  - `RULES.md` stays lean (a byte cap), every scoped rule carries `paths:` frontmatter, and the
+    plain-English companion lists the same rules
+    ([`scripts/check-rules-lean.mjs`](scripts/check-rules-lean.mjs)).
 - **Nothing carried silently:** anything found mid-session is written down before
   the session ends.
 - **Deliberate exceptions** to the rules are recorded in [CLAUDE.md](CLAUDE.md).

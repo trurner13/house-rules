@@ -21,7 +21,9 @@ When helping in this repo:
 - **Keep `rules/RULES.md` lean.** It is vendored into every repo as
   `.claude/rules/00-guardrails.md` (which Claude Code auto-loads), so it loads in
   *every* session of *every* repo. Each rule should be one or two lines and link
-  to the deeper `knowledge/` file for detail. Any rule added, renamed or removed there
+  to the deeper `knowledge/` file for detail; `scripts/check-rules-lean.mjs` caps the file at 12 KiB.
+  A rule that matters only for certain files goes in `rules/scoped/<area>.md` with `paths:`
+  frontmatter (vendored as `.claude/rules/guardrails-<area>.md`). Any rule added, renamed or removed there
   also gets its entry in `rules/RULES-plain-english.md`; the lean check fails if the
   two disagree.
 - **Write in plain English.** No code unless the practice itself is a snippet

@@ -1,4 +1,9 @@
-# The merge unit: one branch, one increment, one yes
+# The merge unit: one branch, one increment, merged when green
+
+> **Changed since it was written:** the agent merges an increment itself once every gate passes;
+> there is no human yes at the merge any more (a `hold` label stops one). Where this note says
+> "the yes", read "the gates passing". The point it was written for still holds: an increment
+> that is ready merges that day, never parked on a branch.
 
 **Principle:** A branch carries one increment and the human's yes to that increment merges
 it the same day. Never let a branch become the unit of a campaign, never merge a branch into
@@ -60,3 +65,10 @@ problem and the digest makes it visible; the merge itself still has to happen.
 **Source:** a team's own repo survey; builds on
 [session-handover-and-work-state](session-handover-and-work-state.md) and
 [findings-to-guardrails](findings-to-guardrails.md).
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **One branch, one increment, merged when green.** A branch carries one increment (one plan step, feature or decision), and the agent merges it to main itself, that day, once every gate passes: no human yes at the merge; a `hold` label stops one. The next starts on a fresh branch from main, never on top of one that is waiting. Never merge a branch into another, except an integration branch that only collects finished changes for one CI run and merges or goes that day. Shared state outside git (databases, served documents, production settings) is reloaded only from main. The session-start digest prints each branch's distance from main; a green branch still unmerged, or one more than two days old, is merged or raised before new work. → [merge-unit](merge-unit-and-branch-lifetime.md)

@@ -14,3 +14,10 @@
 - Accept there is no playbook — adapt, don't copy. See `evals` for measuring agent quality.
 
 **Source:** Patrick Debois — "Coding Agents Don't Scale Themselves. Neither Do Your Teams. The Rise of Agent Enablement.", AI Native DevCon London, June 2026. [Talk skill](https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-debois-agent-enablement/SKILL.md)
+
+## Rule wording moved from RULES.md
+
+`RULES.md` now carries one line per rule, to keep what loads in every session small. This is the full wording
+it had until then, with its dates, evidence and reasoning.
+
+- **Fix the system, not the code.** When an agent gets it wrong, improve the spec/context/harness/guardrail so that class of error can't recur — don't just hand-patch the one output. → [debois](debois-agent-enablement.md)
